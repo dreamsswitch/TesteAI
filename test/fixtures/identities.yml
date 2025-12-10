@@ -1,0 +1,17 @@
+google_identity_one:
+  user: one
+  provider: google_oauth2
+  uid: '123456789'
+  token: 'access_token_1'
+  refresh_token: 'refresh_token_1'
+  token_expires_at: <%= 1.hour.from_now %>
+  raw_info: '{"sub": "123456789", "email": "user1@example.com", "name": "Test User One"}'
+
+facebook_identity_two:
+  user: two
+  provider: facebook
+  uid: '987654321'
+  token: 'access_token_2'
+  refresh_token: 'refresh_token_2'
+  token_expires_at: <%= 2.hours.from_now %>
+  raw_info: '{"id": "987654321", "email": "user2@example.com", "name": "Test User Two"}'
