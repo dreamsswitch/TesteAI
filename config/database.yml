@@ -1,0 +1,44 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV.fetch("DB_USER") %>
+  password: <%= ENV.fetch("DB_PASSWORD") %>
+  host: <%= ENV.fetch("DB_HOST") { "localhost" } %>
+  port: <%= ENV.fetch("DB_PORT") { 5432 } %>
+
+development:
+  <<: *default
+  database: scalador_development
+  # For development, you might want to set these explicitly:
+  # username: scalador
+  # password: scalador_password
+  # host: localhost
+
+test:
+  <<: *default
+  database: scalador_test
+  # Use separate credentials for testing
+  # username: scalador_test
+  # password: scalador_test_password
+
+# Production configuration (configure these in your environment variables)
+production:
+  <<: *default
+  database: <%= ENV.fetch("DB_NAME") { "scalador_production" } %>
+  url: <%= ENV.fetch("DATABASE_URL") %>
+
+  # Production-specific settings
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+  # SSL configuration for production
+  sslmode: <%= ENV.fetch("DB_SSL_MODE") { "prefer" } %>
+
+# DigitalOcean App Platform specific configuration
+# These settings are used when deploying to DigitalOcean
+staging:
+  <<: *default
+  database: scalador_staging
+  url: <%= ENV.fetch("DATABASE_URL") %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
